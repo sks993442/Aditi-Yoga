@@ -1,0 +1,679 @@
+/* Theme System */
+:root {
+    /* Default/Light Theme */
+    --admin-bg-primary: #f8f9fa;
+    --admin-bg-secondary: #ffffff;
+    --admin-bg-sidebar: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --admin-text-primary: #212529;
+    --admin-text-secondary: #6c757d;
+    --admin-border-color: #dee2e6;
+    --admin-card-bg: #ffffff;
+    --admin-card-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --admin-hover-bg: rgba(0, 0, 0, 0.03);
+    --admin-active-bg: rgba(0, 0, 0, 0.1);
+    --admin-text-muted: #6c757d;
+    --admin-text-light: #f8f9fa;
+    --admin-text-dark: #212529;
+    --admin-link-color: #0d6efd;
+    --admin-link-hover: #0b5ed7;
+}
+
+/* Dark Theme */
+.theme-dark {
+    --admin-bg-primary: #121a2b;
+    --admin-bg-secondary: #1a2238;
+    --admin-bg-sidebar: linear-gradient(135deg, #0a0e1a 0%, #1a1a3d 100%);
+    --admin-text-primary: #f0f4f8;
+    --admin-text-secondary: #d9e2ec;
+    --admin-border-color: #2d3748;
+    --admin-card-bg: #1e2a4a;
+    --admin-card-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --admin-hover-bg: rgba(255, 255, 255, 0.1);
+    --admin-active-bg: rgba(255, 255, 255, 0.2);
+    --admin-text-muted: #a0aec0;
+    --admin-link-color: #63b3ed;
+    --admin-link-hover: #90cdf4;
+}
+
+/* Blue Theme */
+.theme-blue {
+    --admin-bg-primary: #e6f0ff;
+    --admin-bg-secondary: #ffffff;
+    --admin-bg-sidebar: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    --admin-text-primary: #1a1a2e;
+    --admin-text-secondary: #4a4a6a;
+    --admin-border-color: #c5d6f0;
+    --admin-card-bg: #ffffff;
+    --admin-card-shadow: 0 0.25rem 0.5rem rgba(30, 60, 114, 0.1);
+    --admin-hover-bg: rgba(30, 60, 114, 0.05);
+    --admin-active-bg: rgba(30, 60, 114, 0.1);
+    --admin-text-muted: #6c757d;
+    --admin-link-color: #1e3c72;
+    --admin-link-hover: #2a5298;
+}
+
+/* Green Theme */
+.theme-green {
+    --admin-bg-primary: #f0f7f0;
+    --admin-bg-secondary: #ffffff;
+    --admin-bg-sidebar: linear-gradient(135deg, #0a5c36 0%, #1a7a4a 100%);
+    --admin-text-primary: #1a2e1a;
+    --admin-text-secondary: #4a6a4a;
+    --admin-border-color: #d0e6d0;
+    --admin-card-bg: #ffffff;
+    --admin-card-shadow: 0 0.25rem 0.5rem rgba(10, 92, 54, 0.1);
+    --admin-hover-bg: rgba(10, 92, 54, 0.05);
+    --admin-active-bg: rgba(10, 92, 54, 0.1);
+    --admin-text-muted: #6c757d;
+    --admin-link-color: #0a5c36;
+    --admin-link-hover: #1a7a4a;
+}
+
+/* Purple Theme */
+.theme-purple {
+    --admin-bg-primary: #f5f0f7;
+    --admin-bg-secondary: #ffffff;
+    --admin-bg-sidebar: linear-gradient(135deg, #4b2e83 0%, #6a4c93 100%);
+    --admin-text-primary: #2e1a47;
+    --admin-text-secondary: #5a4a6a;
+    --admin-border-color: #e0d0e6;
+    --admin-card-bg: #ffffff;
+    --admin-card-shadow: 0 0.25rem 0.5rem rgba(75, 46, 131, 0.1);
+    --admin-hover-bg: rgba(75, 46, 131, 0.05);
+    --admin-active-bg: rgba(75, 46, 131, 0.1);
+    --admin-text-muted: #6c757d;
+    --admin-link-color: #4b2e83;
+    --admin-link-hover: #6a4c93;
+}
+
+/* Apply theme to admin body */
+body.admin-panel {
+    background-color: var(--admin-bg-primary);
+    color: var(--admin-text-primary);
+    transition: all 0.3s ease-in-out;
+    line-height: 1.6;
+}
+
+/* Theme Selector Styles */
+.theme-selector {
+    position: relative;
+}
+
+.theme-selector .dropdown-menu {
+    border: 1px solid var(--admin-border-color);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    min-width: 180px;
+    padding: 0.5rem 0;
+}
+
+.theme-selector .dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1.25rem;
+    color: var(--admin-text-primary);
+    transition: all 0.2s;
+}
+
+.theme-selector .dropdown-item:hover {
+    background-color: var(--admin-hover-bg);
+    color: var(--admin-link-color);
+}
+
+.theme-selector .dropdown-item.active {
+    background-color: var(--admin-active-bg);
+    color: var(--admin-link-color);
+}
+
+.theme-selector .dropdown-item .theme-check {
+    margin-left: auto;
+    display: none;
+}
+
+.theme-selector .dropdown-item.active .theme-check {
+    display: inline-block;
+}
+
+.theme-selector .dropdown-header {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--admin-text-muted);
+    padding: 0.5rem 1.25rem;
+    margin-top: 0;
+}
+
+/* Top Navigation Bar */
+.admin-topbar {
+    display: none; /* Hide the old topbar */
+}
+
+.navbar {
+    padding: 0.5rem 0;
+    background-color: var(--admin-bg-secondary) !important;
+    border-bottom: 1px solid var(--admin-border-color) !important;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    color: var(--admin-text-primary) !important;
+}
+
+.navbar .btn-outline-secondary {
+    border-color: var(--admin-border-color);
+    color: var(--admin-text-secondary);
+}
+
+.navbar .btn-outline-secondary:hover {
+    background-color: var(--admin-hover-bg);
+    color: var(--admin-link-color);
+    border-color: var(--admin-link-color);
+}
+
+/* User dropdown */
+#userDropdown {
+    color: var(--admin-text-primary) !important;
+    text-decoration: none;
+}
+
+#userDropdown:hover {
+    color: var(--admin-link-color) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+    .navbar {
+        padding: 0.5rem 1rem;
+    }
+    
+    .theme-selector .btn-sm {
+        padding: 0.25rem 0.5rem;
+    }
+}
+
+/* Ensure dropdowns are visible in dark mode */
+.dropdown-menu {
+    background-color: var(--admin-bg-secondary);
+    border-color: var(--admin-border-color);
+}
+
+.dropdown-item {
+    color: var(--admin-text-primary);
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: var(--admin-hover-bg);
+    color: var(--admin-link-color);
+}
+
+.dropdown-divider {
+    border-color: var(--admin-border-color);
+}
+
+/* Smooth theme transitions */
+body, .card, .table, .form-control, .form-select, .btn, .dropdown-menu, .dropdown-item, .navbar {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Text colors */
+body.admin-panel {
+    color: var(--admin-text-primary);
+}
+
+body.admin-panel .text-muted {
+    color: var(--admin-text-muted) !important;
+}
+
+body.admin-panel .text-dark,
+body.admin-panel .text-body,
+body.admin-panel .text-reset {
+    color: var(--admin-text-light) !important;
+}
+
+body.admin-panel .card,
+body.admin-panel .card-body,
+body.admin-panel .card-text {
+    color: var(--admin-text-primary);
+}
+
+body.admin-panel .card-title,
+body.admin-panel .h1, 
+body.admin-panel .h2, 
+body.admin-panel .h3, 
+body.admin-panel .h4, 
+body.admin-panel .h5, 
+body.admin-panel .h6,
+body.admin-panel h1, 
+body.admin-panel h2, 
+body.admin-panel h3, 
+body.admin-panel h4, 
+body.admin-panel h5, 
+body.admin-panel h6 {
+    color: var(--admin-text-primary) !important;
+}
+
+/* Make sure card headers are visible in dark mode */
+body.admin-panel .card-header h5,
+body.admin-panel .card-header .h5 {
+    color: var(--admin-text-primary) !important;
+    font-weight: 600;
+}
+
+/* Ensure no text is hidden in dark mode */
+body.admin-panel .text-body,
+body.admin-panel .text-reset,
+body.admin-panel .text-dark {
+    color: var(--admin-text-primary) !important;
+}
+
+/* Links */
+body.admin-panel a:not(.btn) {
+    color: var(--admin-link-color);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+body.admin-panel a:not(.btn):hover {
+    color: var(--admin-link-hover);
+    text-decoration: underline;
+}
+
+/* Tables */
+body.admin-panel .table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-striped-color: var(--admin-text-primary);
+    --bs-table-hover-bg: var(--admin-hover-bg);
+    --bs-table-hover-color: var(--admin-text-primary);
+    color: var(--admin-text-primary) !important;
+}
+
+/* Ensure all text in tables is visible */
+body.admin-panel .table td,
+body.admin-panel .table th {
+    color: var(--admin-text-primary) !important;
+}
+
+/* Make sure form controls are visible */
+body.admin-panel .form-control,
+body.admin-panel .form-select,
+body.admin-panel .form-label {
+    color: var(--admin-text-primary) !important;
+}
+
+/* Ensure all text in cards is visible */
+body.admin-panel .card,
+body.admin-panel .card-body,
+body.admin-panel .card-text,
+body.admin-panel .card-title {
+    color: var(--admin-text-primary) !important;
+}
+
+/* Cards */
+body.admin-panel .card {
+    background-color: var(--admin-card-bg);
+    border-color: var(--admin-border-color);
+    color: var(--admin-text-primary);
+}
+
+body.admin-panel .card-header {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-bottom-color: var(--admin-border-color);
+}
+
+/* Form controls */
+body.admin-panel .form-control,
+body.admin-panel .form-select,
+body.admin-panel .form-control:focus,
+body.admin-panel .form-select:focus,
+body.admin-panel .form-control-plaintext,
+body.admin-panel .form-control:disabled,
+body.admin-panel .form-control[readonly] {
+    background-color: var(--admin-card-bg);
+    border-color: var(--admin-border-color);
+    color: var(--admin-text-primary);
+}
+
+body.admin-panel .form-control::placeholder {
+    color: var(--admin-text-muted);
+    opacity: 0.7;
+}
+
+/* Tables */
+body.admin-panel .table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+    --bs-table-striped-color: var(--admin-text-primary);
+    --bs-table-hover-bg: var(--admin-hover-bg);
+    --bs-table-hover-color: var(--admin-text-primary);
+    color: var(--admin-text-primary);
+    border-color: var(--admin-border-color);
+}
+
+body.admin-panel .table th,
+body.admin-panel .table td {
+    border-color: var(--admin-border-color);
+    color: var(--admin-text-primary) !important;
+}
+
+body.admin-panel .table thead th {
+    border-bottom-color: var(--admin-border-color);
+    color: var(--admin-text-light) !important;
+    font-weight: 600;
+}
+
+/* Code elements */
+body.admin-panel code {
+    color: var(--admin-text-primary);
+    background-color: var(--admin-bg-secondary);
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+}
+
+/* Modal */
+body.admin-panel .modal-content {
+    background-color: var(--admin-card-bg);
+    color: var(--admin-text-primary);
+    border-color: var(--admin-border-color);
+}
+
+body.admin-panel .modal-header,
+body.admin-panel .modal-footer {
+    border-color: var(--admin-border-color);
+}
+
+body.admin-panel .modal-title {
+    color: var(--admin-text-primary);
+}
+
+/* Form labels */
+body.admin-panel .form-label,
+body.admin-panel .form-check-label {
+    color: var(--admin-text-primary);
+}
+
+/* Buttons */
+body.admin-panel .btn-outline-secondary,
+body.admin-panel .btn-outline-danger,
+body.admin-panel .btn-outline-primary,
+body.admin-panel .btn-outline-success,
+body.admin-panel .btn-outline-warning,
+body.admin-panel .btn-outline-info {
+    border-color: var(--admin-border-color);
+    background-color: transparent;
+}
+
+body.admin-panel .btn-outline-secondary {
+    color: var(--admin-text-muted);
+}
+
+body.admin-panel .btn-outline-danger {
+    color: #feb2b2;
+}
+
+body.admin-panel .btn-outline-primary {
+    color: #90cdf4;
+}
+
+body.admin-panel .btn-outline-secondary:hover,
+body.admin-panel .btn-outline-danger:hover,
+body.admin-panel .btn-outline-primary:hover,
+body.admin-panel .btn-outline-success:hover,
+body.admin-panel .btn-outline-warning:hover,
+body.admin-panel .btn-outline-info:hover {
+    background-color: var(--admin-hover-bg);
+    color: var(--admin-text-light);
+    border-color: var(--admin-border-color);
+}
+
+body.admin-panel .btn-link {
+    color: var(--admin-link-color);
+    text-decoration: none;
+}
+
+body.admin-panel .btn-link:hover {
+    color: var(--admin-link-hover);
+    text-decoration: underline;
+}
+
+/* Badges */
+body.admin-panel .badge {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+body.admin-panel .badge.bg-light {
+    background-color: var(--admin-hover-bg) !important;
+    color: var(--admin-text-primary) !important;
+}
+
+body.admin-panel .badge.bg-success {
+    background-color: #2d7d46 !important;
+}
+
+body.admin-panel .badge.bg-warning {
+    background-color: #b7791f !important;
+    color: #fff !important;
+}
+
+body.admin-panel .badge.bg-danger {
+    background-color: #c53030 !important;
+}
+
+body.admin-panel .badge.bg-info {
+    background-color: #2b6cb0 !important;
+}
+
+/* Pagination */
+body.admin-panel .pagination {
+    margin-bottom: 0;
+}
+
+body.admin-panel .page-link {
+    background-color: var(--admin-card-bg);
+    border-color: var(--admin-border-color);
+    color: var(--admin-text-primary);
+    padding: 0.5rem 0.9rem;
+}
+
+body.admin-panel .page-item.disabled .page-link {
+    background-color: var(--admin-bg-primary);
+    border-color: var(--admin-border-color);
+    color: var(--admin-text-muted);
+}
+
+body.admin-panel .page-item.active .page-link {
+    background-color: var(--admin-active-bg);
+    border-color: var(--admin-border-color);
+    color: var(--admin-text-primary);
+    font-weight: 600;
+}
+
+body.admin-panel .page-link:hover {
+    background-color: var(--admin-hover-bg);
+    color: var(--admin-text-light);
+}
+
+/* Utility classes */
+body.admin-panel .text-body {
+    color: var(--admin-text-primary) !important;
+}
+
+body.admin-panel .border,
+body.admin-panel .border-bottom,
+body.admin-panel .border-top,
+body.admin-panel .border-start,
+body.admin-panel .border-end {
+    border-color: var(--admin-border-color) !important;
+}
+
+/* Custom scrollbar for dark theme */
+.dark-theme::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.dark-theme::-webkit-scrollbar-track {
+    background: var(--admin-bg-primary);
+}
+
+.dark-theme::-webkit-scrollbar-thumb {
+    background-color: var(--admin-border-color);
+    border-radius: 4px;
+}
+
+.dark-theme::-webkit-scrollbar-thumb:hover {
+    background-color: var(--admin-hover-bg);
+}
+
+/* Sidebar */
+.admin-sidebar {
+    background: var(--admin-bg-sidebar) !important;
+    color: white;
+}
+
+.admin-sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    color: white !important;
+    background-color: var(--admin-active-bg) !important;
+    border-left: 3px solid white;
+}
+
+/* Cards */
+.card {
+    background-color: var(--admin-card-bg);
+    border: 1px solid var(--admin-border-color);
+    box-shadow: var(--admin-card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Tables */
+.table {
+    color: var(--admin-text-primary);
+    background-color: var(--admin-card-bg);
+}
+
+.table th {
+    background-color: var(--admin-hover-bg);
+    border-color: var(--admin-border-color);
+}
+
+.table td {
+    border-color: var(--admin-border-color);
+    vertical-align: middle;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    background-color: var(--admin-card-bg);
+    border: 1px solid var(--admin-border-color);
+    color: var(--admin-text-primary);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--admin-card-bg);
+    color: var(--admin-text-primary);
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+/* Buttons */
+.btn-outline-primary {
+    color: #667eea;
+    border-color: #667eea;
+}
+
+.btn-outline-primary:hover {
+    background-color: #667eea;
+    color: white;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--admin-card-bg);
+    border: 1px solid var(--admin-border-color);
+    color: var(--admin-text-primary);
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--admin-card-bg) !important;
+    border-bottom: 1px solid var(--admin-border-color);
+}
+
+/* Dropdowns */
+.dropdown-menu {
+    background-color: var(--admin-card-bg);
+    border: 1px solid var(--admin-border-color);
+}
+
+.dropdown-item {
+    color: var(--admin-text-primary);
+}
+
+.dropdown-item:hover {
+    background-color: var(--admin-hover-bg);
+    color: var(--admin-text-primary);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--admin-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+    }
+    
+    .admin-sidebar.show {
+        transform: translateX(0);
+    }
+    
+    .admin-content {
+        margin-left: 0 !important;
+    }
+}

@@ -1,0 +1,6 @@
+question_text,question_type,option_a,option_b,option_c,option_d,correct_answer,explanation,marks
+"What is the meaning of Yoga?",mcq,"Union of body and mind","Physical exercise","Religious practice","Meditation technique",A,"Yoga means union - the union of individual consciousness with universal consciousness",1
+"Patanjali is the author of Yoga Sutras",true_false,"","","","",True,"Patanjali compiled the Yoga Sutras around 400 CE",1
+"Which is NOT a limb of Ashtanga Yoga?",mcq,"Yama","Niyama","Karma","Dhyana",C,"Karma is not one of the eight limbs. The eight limbs are: Yama, Niyama, Asana, Pranayama, Pratyahara, Dharana, Dhyana, and Samadhi",1
+"How many Yamas are there in Patanjali's Yoga?",mcq,"3","5","8","10",B,"There are 5 Yamas: Ahimsa, Satya, Asteya, Brahmacharya, and Aparigraha",1
+"Pranayama means control of breath",true_false,"","","","",True,"Pranayama is the practice of breath control in yoga",1
